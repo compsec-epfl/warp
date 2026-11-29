@@ -52,15 +52,15 @@ pub fn bench_rs_warp(c: &mut Criterion) {
                 b.iter_with_setup(
                     || {
                         let prover_state = init_prover_state();
-                        (prover_state, instance_witnesses.clone())
+                        (prover_state, r1cs.clone(), instance_witnesses.clone())
                     },
-                    |(mut prover_state, _x_w)| {
+                    |(mut prover_state, relation, (instances, witnesses))| {
                         let _ = hash_chain_warp
                             .prove(
-                                (r1cs.clone(), r1cs.m, r1cs.n, r1cs.k),
+                                (relation, r1cs.m, r1cs.n, r1cs.k),
                                 &mut prover_state,
-                                instances_witnesses.1.clone(),
-                                instances_witnesses.0.clone(),
+                                witnesses,
+                                instances,
                                 (vec![], vec![], vec![], (vec![], vec![]), vec![]),
                                 (vec![], vec![], vec![]),
                             )
@@ -106,15 +106,15 @@ pub fn bench_rs_warp_fields(c: &mut Criterion) {
                 b.iter_with_setup(
                     || {
                         let prover_state = init_prover_state();
-                        (prover_state, instance_witnesses.clone())
+                        (prover_state, r1cs.clone(), instance_witnesses.clone())
                     },
-                    |(mut prover_state, _x_w)| {
+                    |(mut prover_state, relation, (instances, witnesses))| {
                         let _ = hash_chain_warp
                             .prove(
-                                (r1cs.clone(), r1cs.m, r1cs.n, r1cs.k),
+                                (relation, r1cs.m, r1cs.n, r1cs.k),
                                 &mut prover_state,
-                                instances_witnesses.1.clone(),
-                                instances_witnesses.0.clone(),
+                                witnesses,
+                                instances,
                                 (vec![], vec![], vec![], (vec![], vec![]), vec![]),
                                 (vec![], vec![], vec![]),
                             )
